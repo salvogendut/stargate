@@ -9,7 +9,7 @@ The assembly guide only describes the crystal route (step 2 says "close JP2 and 
 
 > [!IMPORTANT]
 > **If you fit the SI5351, the ESP-12F must be flashed and running, or nothing will work.**
-> The SI5351 has no clock settings of its own. The ESP writes them over I2C every time the board powers on. With a blank ESP, a missing ESP or an ESP that doesn't boot, there is no CPU clock. The Tang never starts, and the HDMI monitor shows "No signal".
+> The SI5351 has no clock settings of its own. The ESP writes them over I2C every time the board powers on. With a blank ESP, a missing ESP or an ESP that doesn't boot, there is no CPU clock. The Tang never starts, so you get no picture.
 
 ## The two routes at a glance
 
@@ -128,7 +128,7 @@ The menu uses the **UP**, **DOWN** and **SELECT** buttons (SW6, SW7, SW8) next t
 
 ## No picture? Check clock and reset at U16
 
-"No signal" on the HDMI monitor means the Tang is either getting no clock or being held in reset. Both pass through **U16** (74LVC245, next to the Tang, notch toward the rear of the board). Measure with the board on:
+If the board powers on but the HDMI monitor shows "No signal", check first that the Tang is getting a clock and isn't held in reset. On one v2.1.3 build the cause was a stuck reset. Both signals pass through **U16** (74LVC245, next to the Tang, notch toward the rear of the board). Measure with the board on:
 
 | U16 pin | Signal | Expected |
 |---|---|---|
@@ -159,4 +159,4 @@ With no scope, a DC meter on a clock pin reads about half the signal's swing. Th
 
   The Tang Nano (U17) has its pin-1 end toward the front. A backwards U22 blew the 1.5A fuse F1 on first power-up.
 - **C52, C8 and C11** use a footprint with a square pad, but that pad is **not** the positive side: it's GND on C52 and −12V on C8 and C11. Fit ceramic 100nF, as in the BOM. If you use tantalums, put + on the **round** pad.
-- **Tang Nano firmware:** flash both parts described on the [MSXgoauldSD_tn20k](https://github.com/jabadiagm/MSXgoauldSD_tn20k) page: the bitstream, and the BIOS pack into the external flash. The Gradiente Expert firmware doesn't work on the Stargate.
+- **Tang Nano firmware:** flash both the bitstream and the ROM pack (at 0x200000), as described in [Flashing the Tang Nano 20K](TANG_NANO_FLASHING.md). The Gradiente Expert firmware doesn't work on the Stargate.

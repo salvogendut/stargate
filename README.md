@@ -85,6 +85,7 @@ https://github.com/jabadiagm/MSXgoauldSD_tn20k
 ## Building your Stargate
 
 - [Assembly guide](build/README.md)
+- [Flashing the Tang Nano 20K](build/TANG_NANO_FLASHING.md)
 - [Clock and ESP setup: crystal route or SI5351 + ESP route](build/CLOCK_AND_ESP_SETUP.md)
 - [Bill of materials](BOM/Readme.md)
 
