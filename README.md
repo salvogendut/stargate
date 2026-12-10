@@ -86,11 +86,12 @@ https://github.com/jabadiagm/MSXgoauldSD_tn20k
 
 - [Assembly guide](build/README.md)
 - [Flashing the Tang Nano 20K](build/TANG_NANO_FLASHING.md)
+- [Flashing the ESP-12F](build/ESP_FLASHING.md)
 - [Clock and ESP setup: crystal route or SI5351 + ESP route](build/CLOCK_AND_ESP_SETUP.md)
 - [Bill of materials](BOM/Readme.md)
 
 > [!IMPORTANT]
-> Decide how your board gets its CPU clock before you start: the **crystal** (JP2 and JP3 closed, no SI5351) or the **SI5351 + ESP** (JP2 and JP3 open). If you fit the SI5351, **the ESP-12F must be flashed with [`firmware-esp/Stargate_v2.0.bin`](firmware-esp/Stargate_v2.0.bin), or nothing will work**: the ESP is the only thing that sets up the SI5351. See the [clock and ESP setup guide](build/CLOCK_AND_ESP_SETUP.md).
+> Decide how your board gets its CPU clock before you start: the **crystal** (JP2 and JP3 closed, no SI5351) or the **SI5351 + ESP** (JP2 and JP3 open). If you fit the SI5351, **the ESP-12F must be flashed with [`firmware-esp/Stargate_v2.0.bin`](firmware-esp/Stargate_v2.0.bin), or nothing will work**: the ESP is the only thing that sets up the SI5351. See the [clock and ESP setup guide](build/CLOCK_AND_ESP_SETUP.md) and [Flashing the ESP-12F](build/ESP_FLASHING.md).
 
 ## GitHub
 

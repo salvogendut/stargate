@@ -44,7 +44,7 @@ Both clock sources drive the same lines:
 3. **Do not fit the SI5351 module.**
 4. Carry on with the assembly guide. Cold test 2 (boot to BASIC) should pass straight away.
 
-The ESP-12F is optional here. Without it the machine boots and has sound: R29 holds the ESP's PSG-mute line low, which keeps the sound chip enabled. If you do fit the ESP for Wi-Fi and the OLED, flash it as described below.
+The ESP-12F is optional here. Without it the machine boots and has sound: R29 holds the ESP's PSG-mute line low, which keeps the sound chip enabled. If you do fit the ESP for Wi-Fi and the OLED, flash it first (see [Flashing the ESP-12F](ESP_FLASHING.md)).
 
 ## SI5351 + ESP route
 
@@ -58,7 +58,7 @@ The ESP-12F is optional here. Without it the machine boots and has sound: R29 ho
 2. **Leave JP2 and JP3 open.** Y1 can stay on the board.
 3. **Fit the SI5351 module** on FREQ1. It runs from +5V and shares the I2C bus (`ESP_SCL`/`ESP_SDA`) with the OLED.
 4. **Fit the ESP stage** from step 5 of the assembly guide: U24, R27–R39, D4, C17, SW3–SW9, J11 and the OLED. Use a **modern** LED for D4. A blue one needs R37 = 220R; other colours need 470R. Old or used LEDs can stop the ESP from booting.
-5. **Flash the ESP** (next section).
+5. **Flash the ESP**, as described in [Flashing the ESP-12F](ESP_FLASHING.md).
 6. Power on. The OLED should show **STARGATE**, and the ESP sets the SI5351 to 3.58 MHz by itself. **For a first boot you don't need to touch the OLED menu.**
 
 > [!NOTE]
@@ -69,52 +69,9 @@ The ESP-12F is optional here. Without it the machine boots and has sound: R29 ho
 
 ## Flashing the ESP-12F
 
-The firmware is [`firmware-esp/Stargate_v2.0.bin`](../firmware-esp/Stargate_v2.0.bin). It is a **complete flash image**: write it at address **0x0** and keep its own flash settings (DOUT, 40 MHz). Don't force QIO mode.
+See **[Flashing the ESP-12F](ESP_FLASHING.md)**. It covers flashing in a jig before soldering or on the board through J11, the esptool and Windows commands, and what to check if the OLED stays black afterwards.
 
-### Option A: before soldering the module (easiest)
-
-Put the bare ESP-12F in an ESP-12 programming jig or adapter board, flash it, then solder it onto the Stargate.
-
-### Option B: on the board, through J11
-
-J11 is the 4-pin UART header next to the ESP. Its silkscreen reads `GND +3V3 TX RX`.
-
-1. **Turn the board off** and **remove the JP1 jumper**, so the adapter powers only the ESP side.
-2. Take the **Tang Nano out of its socket**. J11's TX and RX lines also run to the Tang (pins 5 and 27), and the Tang can disturb the transfer.
-3. Wire a **3.3V** USB-serial adapter to J11:
-
-   | Adapter | J11 |
-   |---|---|
-   | GND | GND (pin 1) |
-   | 3V3 | +3V3 (pin 2) |
-   | RX | TX (pin 3) |
-   | TX | RX (pin 4) |
-
-   The ESP draws a few hundred mA at peaks. Adapters with a weak 3.3V output (for example many FT232 boards) cause random failures.
-4. Enter flash mode: **hold PROGRAM ESP (SW9)**, **press and release RESET ESP (SW5)**, then **release PROGRAM ESP**.
-5. Flash it.
-   - With [esptool](https://github.com/espressif/esptool) (`pip install esptool`), on any OS:
-     ```sh
-     esptool.py --port /dev/ttyUSB0 write_flash 0x0 firmware-esp/Stargate_v2.0.bin
-     ```
-     On Windows use `COM3` (or whichever port it is). Recent esptool versions also accept `esptool --port ... write-flash ...`. By default esptool keeps the image's own flash mode and size.
-   - With Espressif's **Flash Download Tool** on Windows: choose ESP8266, add the `.bin` at `0x0`, set SPI SPEED to 40 MHz and SPI MODE to DOUT. If the "DoNotChgBin" box is there, tick it.
-6. Unplug the adapter, **close JP1**, put the Tang back and power on. The OLED should show **STARGATE**.
-
-### If the OLED stays black
-
-Check these in order:
-
-1. **+3V3 WiFi test point = 3.3V.**
-   - Exactly 1.5V: U1 is the wrong variant (AMS1117-1.5).
-   - Low and U1 is hot: something on the rail is overloading it. Usual suspects: an OLED with its power pins reversed, a reversed C17, or a solder bridge on the ESP pads.
-2. **JP1 is closed.**
-3. **OLED pin order:** the board expects `GND, +3V3, SCL, SDA`. Many OLED modules are `VCC, GND, SCL, SDA`.
-4. **The ESP's boot log.** Connect only adapter GND → J11 GND and adapter RX → J11 TX, open the port at **74880 baud** (for example `python3 -m serial.tools.miniterm /dev/ttyUSB0 74880`), and power on.
-   - `boot mode:(3,x)`: normal boot from flash.
-   - `boot mode:(1,x)`: GPIO0 is held low; check the PROGRAM ESP button.
-   - Any other first number: GPIO2 or GPIO15 is wrong; check D4/R37.
-   - Nothing at all: no power, or a bad solder joint on the module.
+In short: write [`firmware-esp/Stargate_v2.0.bin`](../firmware-esp/Stargate_v2.0.bin) at address **0x0**, in DOUT mode at 40 MHz with a 1MB layout. Then power on with JP1 closed. The OLED should show **STARGATE**.
 
 ## The OLED menu
 
