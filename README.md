@@ -88,6 +88,7 @@ https://github.com/jabadiagm/MSXgoauldSD_tn20k
 - [Flashing the Tang Nano 20K](build/TANG_NANO_FLASHING.md)
 - [Flashing the ESP-12F](build/ESP_FLASHING.md)
 - [Clock and ESP setup: crystal route or SI5351 + ESP route](build/CLOCK_AND_ESP_SETUP.md)
+- Troubleshooting: [no picture](build/CLOCK_AND_ESP_SETUP.md#no-picture-check-clock-and-reset-at-u16), [joysticks not working](build/CLOCK_AND_ESP_SETUP.md#joysticks-not-working-test-the-psg-readback)
 - [Bill of materials](BOM/Readme.md)
 
 > [!IMPORTANT]

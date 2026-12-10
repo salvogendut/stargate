@@ -15,7 +15,7 @@
 | DIN8 | 1 | 8 pins | <https://www.aliexpress.us/item/3256803009734845.html> |
 | OVP | 1 | Overvoltage Protection 5V | <https://www.aliexpress.us/item/3256810199010529.html> |
 | Clock Gen | 1 | SI5351 | <https://www.aliexpress.us/item/3256809498025225.html> |
-| YM2149F | 1 | Yamaha audio chip (AY-3-8910 was not tested) | <https://www.aliexpress.us/item/3256805857392394.html> |
+| YM2149F | 1 | Yamaha audio chip. An AY-3-8910A also works (confirmed on a v2.1.3 build). Check either chip with the [PSG readback test](../build/CLOCK_AND_ESP_SETUP.md#joysticks-not-working-test-the-psg-readback) | <https://www.aliexpress.us/item/3256805857392394.html> |
 | Y1 | 1 | 3.579545 MHz DIP-8 oscillator module | <https://www.aliexpress.us/item/2251832699611090.html> |
 | dd1718pa | 1 | Buck module +-12V (NO PIN option) | <https://www.aliexpress.us/item/3256807659398693.html> |
 | RGB strip | 1 | 5V (2.7mm), 1m | <https://www.aliexpress.us/item/3256806542970058.html> |
@@ -122,7 +122,7 @@ On released v2.1.3 boards, U20 and U26 are marked **74HC07** and take **74LS07**
 | U14, U15 | 2 | 74HC373 | HCT |
 | U17 | 1 | Tang_Nano_20k | NA |
 | U18 | 1 | 74HC245 | - |
-| U19 | 1 | YM2149 | |
+| U19 | 1 | YM2149 | AY-3-8910A |
 | U2, U4 | 2 | 74HC74 | LS/HCT |
 | U20, U26 | 2 | 74LS07 | - |
 | U21, U22 | 2 | 74HC157 | LS/HCT |

@@ -101,7 +101,59 @@ With no scope, a DC meter on a clock pin reads about half the signal's swing. Th
 > [!WARNING]
 > **A fake or broken YM2149 can hold the reset line low**, and then the board never boots. To test, power off, remove U19 and power on. If the board now boots (no sound), replace the chip. Both YM2149s bought for one v2.1.3 build were bad.
 >
-> An **AY-3-8910A** is a drop-in replacement on this board, because pin 26 (YM2149 `SEL`, AY `TEST 2`) is left unconnected. It was confirmed on a v2.1.3 build: it boots and plays sound. The AY-3-8912 is a 28-pin chip and doesn't fit.
+> An **AY-3-8910A** is a drop-in replacement on this board, because pin 26 (YM2149 `SEL`, AY `TEST 2`) is left unconnected. It was confirmed on a v2.1.3 build: it boots, plays sound and reads both joystick ports. The AY-3-8912 is a 28-pin chip and doesn't fit. Whichever chip you use, run the [PSG readback test](#joysticks-not-working-test-the-psg-readback): sound alone doesn't prove the chip is good.
+
+## Joysticks not working? Test the PSG readback
+
+The joystick ports are read through the PSG (U19). U21 (directions) and U22 (fire buttons), both 74HC157, pick port 1 or port 2 and pass its pins to the PSG's I/O port A. Playing sound only *writes* to the PSG, but reading a joystick needs the PSG to answer a *read*. **A PSG can play sound perfectly and still leave both joystick ports dead.** On one v2.1.3 build the first AY-3-8910A did exactly that, and a second AY-3-8910A fixed it. U20, U21 and U22 had been replaced first, with no change.
+
+**1. Check that the PSG answers reads.** Type these lines in BASIC. Neither needs the `=` key, which helps if the keyboard isn't finished yet.
+
+```
+SOUND 1,5:OUT &HA0,1:PRINT INP(&HA2)
+PRINT INP(&H10)
+```
+
+The first line writes 5 to PSG register 1 and reads it back, so it must print `5`. The second reads an unused port, which nothing answers. If the first line prints the same value as the second, the PSG isn't answering reads: replace it. On the failing build, both lines printed `127`. The BIOS also reads the PSG about 60 times a second, so a wrong value can occasionally slip in. Repeat the first line a few times before you condemn a chip.
+
+**2. Test each pin without a joystick.** Run:
+
+```
+10 PRINT STICK(1);STICK(2);STRIG(1);STRIG(3);STRIG(2);STRIG(4)
+20 GOTO 10
+```
+
+With nothing plugged in, it prints `0 0 0 0 0 0`. Touch a wire from pin 9 (GND) to each input pin in turn:
+
+| Pin 9 to | Port 1 (J7) | Port 2 (J8) |
+|---|---|---|
+| 1 (up) | `STICK(1)` = 1 | `STICK(2)` = 1 |
+| 2 (down) | `STICK(1)` = 5 | `STICK(2)` = 5 |
+| 3 (left) | `STICK(1)` = 7 | `STICK(2)` = 7 |
+| 4 (right) | `STICK(1)` = 3 | `STICK(2)` = 3 |
+| 6 (fire A) | `STRIG(1)` = -1 | `STRIG(2)` = -1 |
+| 7 (fire B) | `STRIG(3)` = -1 | `STRIG(4)` = -1 |
+
+> [!CAUTION]
+> Don't touch pin 5. It's the joystick +5V supply, through F2, and shorting it to pin 9 can blow F2.
+
+If every pin registers, the board is fine, and any remaining problem is in the joystick.
+
+**Pinout and signal path.** J7 and J8 are male DE9 connectors. Looking at the pins with the wide row on top, the top row is pins 1–5 and the bottom row is pins 6–9, numbered left to right. Each input idles at about 5V (10K pull-ups in RN3 and RN4) and drops to 0V when pressed.
+
+| Pin | Signal | Port 1 (J7) to | Port 2 (J8) to | Output to the PSG |
+|---|---|---|---|---|
+| 1 | Up | U21 pin 2 | U21 pin 3 | U21 pin 4 → U19 pin 21 |
+| 2 | Down | U21 pin 5 | U21 pin 6 | U21 pin 7 → U19 pin 20 |
+| 3 | Left | U21 pin 11 | U21 pin 10 | U21 pin 9 → U19 pin 19 |
+| 4 | Right | U21 pin 14 | U21 pin 13 | U21 pin 12 → U19 pin 18 |
+| 5 | +5V, through F2 | | | |
+| 6 | Fire A | U22 pin 2 | U22 pin 3 | U22 pin 4 → U19 pin 17 |
+| 7 | Fire B | U22 pin 5 | U22 pin 6 | U22 pin 7 → U19 pin 16 |
+| 8 | Output (common) | U19 pin 9 | U19 pin 8 | |
+| 9 | GND | | | |
+
+Pin 1 of U21 and U22 selects the port. It comes from U19 pin 7: low for port 1, high for port 2. U20 (74LS07) also connects to pins 6 and 7, so that the computer can drive them as outputs.
 
 ## Other things that caught out a v2.1.3 build
 
