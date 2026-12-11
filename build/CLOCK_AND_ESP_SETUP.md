@@ -60,6 +60,7 @@ The ESP-12F is optional here. Without it the machine boots and has sound: R29 ho
 4. **Fit the ESP stage** from step 5 of the assembly guide: U24, R27–R39, D4, C17, SW3–SW9, J11 and the OLED. Use a **modern** LED for D4. A blue one needs R37 = 220R; other colours need 470R. Old or used LEDs can stop the ESP from booting.
 5. **Flash the ESP**, as described in [Flashing the ESP-12F](ESP_FLASHING.md).
 6. Power on. The OLED should show **STARGATE**, and the ESP sets the SI5351 to 3.58 MHz by itself. **For a first boot you don't need to touch the OLED menu.**
+7. **For sound on the speaker and the RCA jack,** open the OLED menu and set **5 - PREFERENCES → Disable PSG** to **NO**. See [The OLED menu](#the-oled-menu).
 
 > [!NOTE]
 > On this route, cold test 2 (boot to BASIC right after step 2) can't pass until the ESP is fitted and flashed in step 5, because until then there is no clock. To keep the guide's test order:
@@ -81,7 +82,12 @@ The menu uses the **UP**, **DOWN** and **SELECT** buttons (SW6, SW7, SW8) next t
 - **2 - RGB COLORS**
 - **3 - BLUETOOTH**
 - **4 - WIFI**
-- **5 - PREFERENCES:** Boot Last Prof, Boot Last RGB, Disable RGB Btn, Use all LEDS, **Disable PSG** (must be OFF for PSG sound), RGB Count.
+- **5 - PREFERENCES:** Boot Last Prof, Boot Last RGB, Disable RGB Btn, Use all LEDS, **Disable PSG** (must be **NO** for PSG sound, see below), RGB Count.
+
+> [!IMPORTANT]
+> **Set Disable PSG to NO.** On one v2.1.3 build it was **YES** on a freshly flashed ESP, and the speaker and RCA jack stayed silent until it was changed. The assembly guide's cold test 6 calls this setting "OFF". The ESP mutes the PSG with its `PSG_Mute` line (GPIO15, through Q1).
+>
+> HDMI has PSG sound whatever this setting is, because the FPGA plays its own copy of the PSG over HDMI. So sound on HDMI proves neither that this setting is right nor that the PSG chip works: listen on the speaker or the RCA jack. A board without an ESP isn't affected, because R29 holds the mute line low and that leaves the PSG on.
 
 ## No picture? Check clock and reset at U16
 

@@ -87,7 +87,8 @@ esptool writes, then verifies, and finishes with "Hash of data verified".
 
 1. If you used option B: unplug the adapter, **close JP1** again and put the Tang back.
 2. Power on the Stargate. **The OLED should show STARGATE.**
-3. On the SI5351 route, the ESP now sets the CPU clock to 3.58 MHz by itself. You don't need to touch the OLED menu. To confirm, U16 pin 8 should carry a 3.58 MHz square wave (see [Clock and ESP setup](CLOCK_AND_ESP_SETUP.md#no-picture-check-clock-and-reset-at-u16)).
+3. On the SI5351 route, the ESP now sets the CPU clock to 3.58 MHz by itself. You don't need the OLED menu for the clock. To confirm, U16 pin 8 should carry a 3.58 MHz square wave (see [Clock and ESP setup](CLOCK_AND_ESP_SETUP.md#no-picture-check-clock-and-reset-at-u16)).
+4. **Turn the PSG on.** Open the OLED menu and set **5 - PREFERENCES → Disable PSG** to **NO**. On one build it was YES after flashing, which leaves the speaker and RCA jack silent while HDMI still has sound. See [The OLED menu](CLOCK_AND_ESP_SETUP.md#the-oled-menu).
 
 ## Troubleshooting
 
