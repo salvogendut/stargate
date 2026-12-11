@@ -114,7 +114,11 @@ SOUND 1,5:OUT &HA0,1:PRINT INP(&HA2)
 PRINT INP(&H10)
 ```
 
-The first line writes 5 to PSG register 1 and reads it back, so it must print `5`. The second reads an unused port, which nothing answers. If the first line prints the same value as the second, the PSG isn't answering reads: replace it. On the failing build, both lines printed `127`. The BIOS also reads the PSG about 60 times a second, so a wrong value can occasionally slip in. Repeat the first line a few times before you condemn a chip.
+The first line writes 5 to PSG register 1 and reads it back, so it must print `5`. The second reads an unused port, which nothing answers. On a healthy board it prints `255`, because RN2 pulls all eight data lines up. If the first line prints the same value as the second, the PSG isn't answering reads: replace it.
+
+On the failing build, both lines printed `127`. The faulty chip wasn't answering reads, and it was also holding D7 low all the time. With a good AY-3-8910A fitted, the second line printed `255`. So if the second line prints anything other than `255`, something is holding a data line low. Power off, remove U19 and try again: `255` now means the chip is at fault, and anything else means you should check RN2 and the data bus.
+
+The BIOS also reads the PSG about 60 times a second, so a wrong value can occasionally slip in. Repeat the first line a few times before you condemn a chip.
 
 **2. Test each pin without a joystick.** Run:
 
